@@ -56,7 +56,7 @@ This design technique helps in accurately determining the full and empty conditi
 The testbench uses clock signals for writing and reading, and includes reset signals to initialize the FIFO. The testbench finishes after running the test cases. Simulation waveform is given below.
 ![Sim Waveform](https://github.com/rohann-9/Synchronous-FIFO/blob/main/Assets/Sim%20Waveform.png)
 ## Results
-The Synchronous FIFO desing was tested using a testbench. The following results are observed :
+The Synchronous FIFO design was tested using a testbench. The following results are observed :
 1. **Correct Data Write and Read operations** : The FIFO correctly stored data when written to and retrieved the exact same data when read from. This was validated across multiple test cases.
 2. **Full and Empty conditions** : The FIFO accurately indicated full and empty conditions. When the FIFO was full, additional write operations were correctly prevented, and when the FIFO was empty, additional read operations were correctly halted.
 ## Conclusion
