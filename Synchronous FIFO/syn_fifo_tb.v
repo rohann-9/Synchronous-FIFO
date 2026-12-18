@@ -14,20 +14,20 @@ initial begin
     data_in = 8'h00;
     rst = 1;#20
     rst = 0;
-    for (i = 0; i < 17; i = i + 1) begin
+    for (i = 0; i < 2**5; i = i + 1) begin
       @(posedge clk);
       wr <= 1;
       data_in <= i;
     end
     @(posedge clk);
-    wr = 0;
+    wr <= 0;
     @(posedge clk);
-    for (i = 0; i < 17; i = i + 1) begin
+    for (i = 0; i < 2**5; i = i + 1) begin
       @(posedge clk);
-      rd = 1;
+      rd <= 1;
     end
     @(posedge clk);
-    rd = 0;#50
+    rd <= 0;#50
     $finish;
 end
 endmodule
