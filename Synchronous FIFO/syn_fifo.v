@@ -1,12 +1,16 @@
 `timescale 1ns / 1ps
-module syn_fifo(
+module syn_fifo #(
+parameter DATA_WIDTH = 8,
+DEPTH = 32
+)(
 input clk, wr, rd, rst,
-input [7:0] data_in,
-output reg [7:0] data_out,
+input [DATA_WIDTH-1:0] data_in,
+output reg [DATA_WIDTH-1:0] data_out,
 output full, empty
 );
-  reg [7:0] fifo[15:0];       // 16 memory locations each 8-bit wide
-  reg [4:0] wr_ptr, rd_ptr;   // 4-bit pointers for 16 entries and an extra bit for wrap flag
+localparam ADDR_WIDTH = $clog2(DEPTH);
+reg [DATA_WIDTH-1:0] fifo[DEPTH-1:0];       
+reg [ADDR_WIDTH:0] wr_ptr, rd_ptr;  
 always @(posedge clk) begin
     if (rst) begin
         wr_ptr <= 0;
@@ -23,6 +27,6 @@ always @(posedge clk) begin
         end
     end
 end
-assign full = ((wr_ptr[3:0] == rd_ptr[3:0]) && (wr_ptr[4] != rd_ptr[4]));
+assign full = ((wr_ptr[ADDR_WIDTH-1:0] == rd_ptr[ADDR_WIDTH-1:0]) && (wr_ptr[ADDR_WIDTH] != rd_ptr[ADDR_WIDTH]));
 assign empty = ((wr_ptr == rd_ptr));
 endmodule
