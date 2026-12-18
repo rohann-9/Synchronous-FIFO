@@ -1,5 +1,5 @@
 # Synchronous FIFO
-This repository contains the Verilog Code for a Synchronous FIFO.
+This repository contains the Verilog Code of a Parameterized Synchronous FIFO.
 ## Table of Contents
 1.  [Author](#author)
 2.  [Introduction](#introduction)
